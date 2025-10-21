@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Game Tangkap Kotak</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f0f0f0;
+    user-select: none;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+  }
+  #gameArea {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    background: white;
+    border: 2px solid #333;
+  }
+  #box {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background: red;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+  #score, #timer {
+    margin: 10px;
+    font-size: 24px;
+  }
+  #startBtn {
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 5px;
+  }
+  #startBtn:hover {
+    background: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<h1>Game Tangkap Kotak</h1>
+<div id="score">Skor: 0</div>
+<div id="timer">Waktu: 30</div>
+<div id="gameArea">
+  <div id="box"></div>
+</div>
+<button id="startBtn">Mulai Game</button>
+
+<script>
+  const box = document.getElementById('box');
+  const scoreElem = document.getElementById('score');
+  const timerElem = document.getElementById('timer');
+  const startBtn = document.getElementById('startBtn');
+  const gameArea = document.getElementById('gameArea');
+
+  let score = 0;
+  let timeLeft = 30;
+  let timerId = null;
+  let moveBoxInterval = null;
+
+  // Fungsi buat posisi acak kotak
+  function randomPosition() {
+    const maxX = gameArea.clientWidth - box.clientWidth;
+    const maxY = gameAr
